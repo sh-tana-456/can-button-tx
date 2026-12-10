@@ -1,0 +1,31 @@
+menu "CAN button transmitter"
+
+    config CAN_BUTTON_BITRATE_KBPS
+        int
+        default 125 if CAN_BUTTON_RATE_125
+        default 250 if CAN_BUTTON_RATE_250
+        default 500 if CAN_BUTTON_RATE_500
+        default 800 if CAN_BUTTON_RATE_800
+        default 1000 if CAN_BUTTON_RATE_1000
+
+    choice CAN_BUTTON_RATE
+        prompt "CAN bitrate"
+        default CAN_BUTTON_RATE_500
+
+        config CAN_BUTTON_RATE_125
+            bool "125 kbit/s"
+
+        config CAN_BUTTON_RATE_250
+            bool "250 kbit/s"
+
+        config CAN_BUTTON_RATE_500
+            bool "500 kbit/s"
+
+        config CAN_BUTTON_RATE_800
+            bool "800 kbit/s"
+
+        config CAN_BUTTON_RATE_1000
+            bool "1 Mbit/s"
+    endchoice
+
+endmenu
